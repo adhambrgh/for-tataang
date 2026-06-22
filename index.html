@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>forr my princess</title>
+    <style>
+      /* Menggunakan font yang lebih lucu dan estetik */
+      @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Pattaya&display=swap");
+
+      body {
+        background-color: #e3f2fd; /* Biru muda dasar */
+        font-family: "Quicksand", sans-serif;
+        color: #1565c0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        margin: 0;
+        min-height: 100vh;
+        position: relative;
+        padding-top: 100px; /* Jarak agar tidak tertutup bunga atas */
+        padding-bottom: 100px;
+        overflow-x: hidden; /* Mencegah scroll horizontal karena animasi */
+      }
+
+      /* --- Animasi Background Melayang (Bikin Rame) --- */
+      .bg-decor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      .floating-item {
+        position: absolute;
+        animation: float linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* --- Dekorasi Bunga Sudut (Lebih Rame & Besar) --- */
+      .flower-corner {
+        position: fixed;
+        z-index: -1; /* Di belakang konten */
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      .flower-top-left {
+        top: -40px;
+        left: -40px;
+        width: 220px;
+        height: 220px;
+      }
+
+      .flower-bottom-right {
+        bottom: -40px;
+        right: -40px;
+        width: 220px;
+        height: 220px;
+        transform: scaleX(-1) scaleY(-1); /* Balik arah */
+      }
+
+      /* --- Styling Konten (Card) --- */
+      .card {
+        background: rgba(255, 255, 255, 0.95); /* Putih transparan sedikit */
+        padding: 30px 25px;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(21, 101, 192, 0.2);
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+        margin-bottom: 40px;
+        border: 4px solid white;
+        backdrop-filter: blur(2px);
+        position: relative; /* Untuk hiasan di atas card */
+      }
+
+      /* Hiasan Pita/Bunga di atas setiap Card */
+      .card::before {
+        content: "✿";
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #90caf9;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2em;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border: 4px solid white;
+      }
+
+      h1 {
+        font-family:
+          "Pattaya", cursive; /* Font agak sambung buat judul utama */
+        font-size: 2.5em;
+        margin-top: 10px;
+        color: #0d47a1;
+      }
+
+      h3 {
+        color: #1565c0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      /* Ikon bunga kecil di teks */
+      .title-flower {
+        width: 25px;
+        height: 25px;
+        fill: #42a5f5;
+      }
+
+      p {
+        line-height: 1.8;
+        font-size: 1.1em;
+        color: #424242;
+      }
+
+      /* --- Styling Foto (Frame Polaroid Lucu) --- */
+      .photo-frame {
+        position: relative;
+        margin: 30px 0;
+        transform: rotate(-4deg); /* Miring sedikit biar estetik */
+        transition: transform 0.3s;
+      }
+
+      .photo-frame:nth-child(even) {
+        transform: rotate(4deg); /* Biar selang-seling miringnya */
+      }
+
+      .photo-frame:hover {
+        transform: rotate(0deg) scale(1.05); /* Zoom kalau disentuh */
+        z-index: 10;
+      }
+
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: 5px;
+        border: 12px solid white; /* Frame foto tebal polaroid */
+        border-bottom-width: 45px; /* Bagian bawah lebih tebal untuk tulisan */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        object-fit: cover;
+      }
+
+      /* Tulisan tangan di bawah foto */
+      .photo-caption {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        width: 100%;
+        font-family: "Pattaya", cursive;
+        color: #1565c0;
+        font-size: 1.3em;
+      }
+
+      /* --- Styling Tombol --- */
+      button {
+        padding: 12px 25px;
+        font-size: 18px;
+        font-weight: bold;
+        font-family: "Quicksand", sans-serif;
+        border: none;
+        border-radius: 50px; /* Lebih bulat */
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        outline: none;
+      }
+
+      button:active {
+        transform: scale(0.95);
+      }
+
+      #btn-play {
+        background: linear-gradient(45deg, #90caf9, #42a5f5);
+        color: white;
+        width: 100%;
+        max-width: 250px;
+      }
+
+      #btn-iya {
+        background: linear-gradient(
+          45deg,
+          #66bb6a,
+          #43a047
+        ); /* Hijau biar positif */
+        color: white;
+        padding: 15px 50px;
+        font-size: 22px;
+        animation: pulse 1.5s infinite; /* Efek berdenyut */
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(102, 187, 106, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 15px rgba(102, 187, 106, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(102, 187, 106, 0);
+        }
+      }
+
+      #btn-engga {
+        background-color: #ef9a9a; /* Merah muda tombol engga */
+        color: white;
+        position: relative; /* Penting untuk pergerakan JS */
+        z-index: 10;
+      }
+
+      /* Responsif untuk HP Kecil */
+      @media (max-width: 350px) {
+        .flower-corner {
+          width: 150px;
+          height: 150px;
+        }
+        h1 {
+          font-size: 2em;
+        }
+        #btn-iya {
+          font-size: 18px;
+          padding: 12px 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-decor" id="bgDecor"></div>
+
+    <svg style="display: none">
+      <symbol id="bunga-rame" viewBox="0 0 100 100">
+        <path
+          d="M20,50 C10,40 10,20 30,15 C40,25 35,40 20,50 Z"
+          fill="#A5D6A7"
+        />
+        <path
+          d="M80,50 C90,60 90,80 70,85 C60,75 65,60 80,50 Z"
+          fill="#A5D6A7"
+        />
+        <circle cx="50" cy="50" r="12" fill="#FDD835" />
+        <ellipse cx="50" cy="25" rx="15" ry="20" fill="#BBDEFB" />
+        <ellipse cx="50" cy="75" rx="15" ry="20" fill="#BBDEFB" />
+        <ellipse cx="25" cy="50" rx="20" ry="15" fill="#BBDEFB" />
+        <ellipse cx="75" cy="50" rx="20" ry="15" fill="#BBDEFB" />
+        <ellipse cx="32" cy="32" rx="12" ry="12" fill="white" opacity="0.7" />
+        <ellipse cx="68" cy="68" rx="12" ry="12" fill="white" opacity="0.7" />
+        <ellipse cx="32" cy="68" rx="12" ry="12" fill="white" opacity="0.7" />
+        <ellipse cx="68" cy="32" rx="12" ry="12" fill="white" opacity="0.7" />
+      </symbol>
+
+      <symbol id="icon-flower-small" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="15" fill="#FDD835" />
+        <circle cx="50" cy="20" r="20" fill="#90CAF9" />
+        <circle cx="50" cy="80" r="20" fill="#90CAF9" />
+        <circle cx="20" cy="50" r="20" fill="#90CAF9" />
+        <circle cx="80" cy="50" r="20" fill="#90CAF9" />
+      </symbol>
+    </svg>
+
+    <svg class="flower-corner flower-top-left">
+      <use xlink:href="#bunga-rame" />
+    </svg>
+    <svg class="flower-corner flower-bottom-right">
+      <use xlink:href="#bunga-rame" />
+    </svg>
+
+    <audio id="music" loop>
+      <source src="audio/audio.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="card" style="margin-top: 20px">
+      <h1>Haiii tataangg cantiikkk</h1>
+      <p>Diklikk tombolnyaa biarr bacaa samaa dengerin laguu</p>
+      <button id="btn-play" onclick="playMusic()">▶ Putar Lagu Spesial</button>
+      <p
+        style="font-size: 0.8em; color: #64b5f6; margin-top: 5px"
+        id="music-status"
+      >
+        (Lagunya bakal nemenin kamu di sini)
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>
+        <svg class="title-flower"><use xlink:href="#icon-flower-small" /></svg>
+        Maaf yaaa caantikkk
+        <svg class="title-flower"><use xlink:href="#icon-flower-small" /></svg>
+      </h3>
+      <p>
+       Tataangg akuu minta maaff yaa atas selama ini kalau aku sukaa buat kesalahann, maaff kalo aku sering buatt kamu
+       capee karena hal hal yang sepele, kayakk minta dipastiin, minta di sayang bangett, ya karenaa aku engga bisa dapatkan itu semuaa kecuali dari 
+       kamu, maaf kaloo selama ini aku sukaa bikin kamu sedihh, aku janji kedepannya aku bakal berusaha buat jadi pacar yang lebih baik lagi buat kamu,
+       maaff kalauu selamaa ini carakuu menyayangimuu itu masih belum seperrti yang kamu harapkan, aku janji kedepannya aku bakal lebih sabar, lebih ngertiin kamu, dan ga bakal ulangi kesalahan bodoh itu lagi (khususnya yang kemarin),
+        
+      </p>
+      <p>
+        Makasihh jugaa buat kamuu karena udah mau memperbaiki semua yang ada, di kitaa ngga ada yang menyerahh dan tetap memperjuangkan hubungann,
+        dimanaa temenkuu banyak yang kalah dengan egoo, tapii kitaa tetep nuruninn ego supayaa tetep lancar hubungann, kitaa sekarang hanya karena terhalang situasi dan restu orangtua,
+        itu yang ngebuat kamu mati rasaa, tapii aku yakin kamuu masih mencintaii dan menyayangikuu, dann kitaa masihh bisa bersama di pertemuan yang akann datang dann kita bersama lagii sampaii
+        akhir hayatt dann ortukuu dan ortumuu sama samaa merestuii hubungann inii
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>✨ kenangann landak dan kelinci ✨</h3>
+      <p>
+        cobaa lihatt deh pas kitaa lagii bersamaa, saling membutuhkann sepertii rasanya dunia milik kitaa berdua
+      </p>
+
+      <div class="photo-frame">
+        <img src="foto/image.png" alt="Foto Kenangan 1" />
+        <div class="photo-caption">Inii pas aku abiss cemburuu hehehe</div>
+      </div>
+
+      <div class="photo-frame">
+        <img src="foto/image2.jpg" alt="Foto Kenangan 2" />
+        <div class="photo-caption">ini pas kamu bilang aku mas mas jogja </div>
+      </div>
+
+      <div class="photo-frame">
+        <img src="foto/image3.jpg" alt="Foto Kenangan 3" />
+        <div class="photo-caption">fotbarr pertamaa</div>
+      </div>
+
+      <div class="photo-frame">
+        <img src="foto/image4.jpg" alt="Foto Kenangan 4" />
+        <div class="photo-caption">banyak orang bilang kalau kita mirip</div>
+      </div>
+
+      <div class="photo-frame">
+        <img src="foto/image5.jpg" alt="Foto Kenangan 5" />
+        <div class="photo-caption">pap pertamaku (baby face juga yak)</div>
+      </div>
+
+      <p style="margin-top: 20px">
+        dann masih banyakk lagii kenangan kitaa! aku mau nambah ribuan foto lagi sama kamu, entahh ituu kapann
+        jangann sedihh lagi yaa
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>kedepannyaa</h3>
+      <p>
+       meskipunn kita temenn kayak biasanyaa, ingatt kita hanyaa karenaa terhalang kondisii, jadii kalauu ada apaa-apa
+       tetpp bilangg ke aku, jangann dipendem sendiriann, bwratt kalau ditahan sendiriann, adaa aku disinii yangg selalu ada buat kamuu,
+       selalu siapp dengerinn keluhanmuu tanpa takut kamuu kena judge, aku selaluu usahainn yang terbaik buat kamuu
+      </p>
+      <p>
+        jangann takutt gagall, adaa aku disinii yang selalu support kamuu, dukung kamuu, dann doainn kamuu, 
+        berterimaksihlah kepada dirii sendirii karena udahh berjuang selama ini, i'm so proud of thatt, kamuu udahh hebat bangett, jangann ngerasa gagall,
+        akuu adalahh orang pertamaa yangg bangga saat ke kamuu
+      </p>
+    </div>
+
+    <div class="card" id="kuis">
+      <h3>perttanyaann ajaa</h3>
+      <p>
+        stelahh kamuu lihatt web buatanku inii, apakahh kamuu tambah mencintaii dann menyayangikuu walupunn 
+        itu dikitt??, apakah kamuu menyukainyaa??
+      </p>
+
+      <div
+        style="
+          margin-top: 30px;
+          display: flex;
+          justify-content: center;
+          gap: 15px;
+          flex-wrap: wrap;
+          min-height: 80px;
+          position: relative;
+        "
+      >
+        <button id="btn-iya" onclick="maafDiterima()">Iya ❤️</button>
+        <button id="btn-engga" onmouseover="lari(this)" onclick="lari(this)">
+          Engga 😜
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // --- Membuat Background Rame (Bunga & Hati Melayang) ---
+      function createBgDecor() {
+        const container = document.getElementById("bgDecor");
+        const items = ["✿", "❀", "❤", "🤍", "✨", "🌸"];
+        const playerCount = 30; // Jumlah item
+
+        for (let i = 0; i < playerCount; i++) {
+          const span = document.createElement("span");
+          span.classList.add("floating-item");
+          span.innerText = items[Math.floor(Math.random() * items.length)];
+
+          // Posisi acak
+          span.style.left = Math.random() * 100 + "vw";
+          span.style.fontSize = Math.random() * (25 - 10) + 10 + "px"; // Ukuran acak
+          span.style.color = Math.random() > 0.5 ? "#BBDEFB" : "white"; // Warna acak
+
+          // Animasi acak
+          span.style.animationDuration = Math.random() * (15 - 5) + 5 + "s";
+          span.style.animationDelay = Math.random() * 5 + "s";
+
+          container.appendChild(span);
+        }
+      }
+      createBgDecor(); // Jalankan fungsi
+
+      // --- Fungsi Putar Musik ---
+      function playMusic() {
+        const music = document.getElementById("music");
+        const status = document.getElementById("music-status");
+        const btn = document.getElementById("btn-play");
+
+        music
+          .play()
+          .then(() => {
+            status.innerText = "(Lagu 'bergema' sedang diputar)";
+            btn.innerText = "🎵 Lagu Dimulai";
+            btn.style.background = "linear-gradient(45deg, #A5D6A7, #66BB6A)"; // Hijau sukses
+            btn.disabled = true;
+          })
+          .catch((error) => {
+            status.innerText =
+              "(Gagal putar otomatis. Pastikan ada file 'lagu.mp3')";
+            console.error("Audio play failed:", error);
+          });
+      }
+
+      // --- Logika Tombol Engga yang Berlari ---
+      function lari(tombol) {
+        const kuisCard = document.getElementById("kuis");
+
+        // Teks tombol berubah jadi panik/lucu
+        const teksPanik = [
+          "Ehh?",
+          "Gabisa!",
+          "Wlee :P",
+          "Harus Iya!",
+          "Salah Tekan!",
+          "Mikir Lagi!",
+        ];
+        tombol.innerText =
+          teksPanik[Math.floor(Math.random() * teksPanik.length)];
+
+        // Hitung batasan area card biar ga lari keluar layar HP
+        const padding = 20;
+        const maxX = kuisCard.offsetWidth - tombol.offsetWidth - padding;
+        const maxY = kuisCard.offsetHeight - tombol.offsetHeight - padding;
+
+        // Generate posisi random di dalam card
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        // Terapkan posisi absolute
+        tombol.style.position = "absolute";
+        tombol.style.left = x + "px";
+        tombol.style.top = y + "px";
+      }
+
+      // --- Fungsi Jika Tombol Iya Diklik ---
+      function maafDiterima() {
+        alert(
+          "Yeyyy! Terima kasih banyak Tataangg! love you so much! ",
+        );
+
+        // Ganti isi kuis card dengan pesan sukses total
+        const kuis = document.getElementById("kuis");
+        kuis.style.background = "#E8F5E9"; // Hijau sangat muda
+        kuis.innerHTML = `
+                <div style="font-size: 50px;">🥰❤️🎉</div>
+                <h1 style="font-family: 'Pattaya', cursive; color: #2E7D32;">yeayyy horee</h1>
+                <p>makasihh yaa tataangg cantikkk</p>
+                <div style="font-size: 30px;">🌸✿❀</div>
+            `;
+
+        // Tambah efek confetti/bunga jatuh lebih deras
+        document.getElementById("bgDecor").style.opacity = "1";
+      }
+    </script>
+  </body>
+</html>
